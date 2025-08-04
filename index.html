@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>FanTan AI Công Thức</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { background: #6c0000; color: #ffd700; font-family: Arial; margin: 0; text-align: center;}
+    .box {background: #220; border-radius: 16px; margin: 28px auto; padding: 18px 0 25px; max-width: 390px; box-shadow: 0 0 10px #000;}
+    .robot {font-size:50px; margin-top:25px;}
+    .history {margin: 10px 0 8px 0; font-size:18px;}
+    .result {font-size:20px; margin: 9px 0;}
+    input[type=number] {font-size:20px; width:62px; text-align:center; border-radius:8px;}
+    button {font-size:18px; border-radius:7px; padding:3px 12px; margin-left:5px;}
+    .input-area {margin-top:30px;}
+    .sub {font-size:15px; color:#ffb800; opacity:0.88;}
+    .reset-btn {background:#333;color:#ffe600;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="robot">🤖</div>
+    <div class="history" id="history">Lịch sử:</div>
+    <div class="result" id="c1"><b>Công thức 1:</b> ...</div>
+    <div class="result" id="c2"><b>Công thức 2:</b> ...</div>
+    <div class="result" id="c3"><b>Công thức 3:</b> ...</div>
+    <div class="sub">* Công thức tự động tính sau mỗi lần nhập</div>
+    <div class="input-area">
+      <input id="input-v" type="number" min="1" max="4" placeholder="1-4">
+      <button onclick="nhap()">Nhập</button>
+      <button class="reset-btn" onclick="resetHistory()">Reset</button>
+    </div>
+  </div>
+<script>
+  let history = [];
+  function nhap() {
+    let val = document.getElementById('input-v').value;
+    let num = Number(val);
+    if (![1,2,3,4].includes(num)) {
+      alert('Chỉ được nhập số 1, 2, 3 hoặc 4!');
+      return;
+    }
+    history.push(num);
+    if (history.length > 100) history.shift();
+    show();
+    document.getElementById('input-v').value = '';
+  }
+  function resetHistory() {
+    history = [];
+    show();
+  }
+  function show() {
+    document.getElementById('history').inne
